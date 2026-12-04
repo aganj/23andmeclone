@@ -13,7 +13,7 @@ body{display:flex;justify-content:center}
 .topbar{height:67px;position:relative;background:linear-gradient(#dce1eb,#ced5e2);overflow:hidden}.topbar:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 145px 48px at 30% 104%,rgba(255,255,255,.7) 0 55%,transparent 56%),radial-gradient(ellipse 120px 48px at 86% 100%,rgba(255,255,255,.3) 0 52%,transparent 53%)}
 .nav{position:relative;z-index:1;height:67px;display:grid;grid-template-columns:49px 1fr 111px;align-items:center;gap:8px;padding:7px 17px 7px 18px}.circle,.capsule{border:1px solid rgba(255,255,255,.96);background:rgba(255,255,255,.88);box-shadow:0 2px 5px rgba(0,0,0,.09)}.circle{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;padding:0;cursor:pointer}.capsule{height:49px;border-radius:26px;display:grid;grid-template-columns:1fr 1fr}.capsule button{border:0;background:transparent;display:grid;place-items:center;padding:0;cursor:pointer}.page-title{font-size:20px;line-height:1;font-weight:600;text-align:center;white-space:nowrap;letter-spacing:-.4px}.circle svg{width:29px;height:29px}.capsule svg{width:27px;height:27px}
 
-.profile{height:74px;position:relative;display:flex;align-items:center;justify-content:center}
+.profile{height:74px;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .handle{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:32px;height:2px;border-radius:2px;background:#3a3a3c}
 .pie{position:absolute;left:16px;top:-12px;width:81px;height:81px;border-radius:50%;filter:drop-shadow(0 2px 5px rgba(0,0,0,.15))}.pie svg{width:100%;height:100%;display:block}
 .name{font-size:17px;font-weight:700;letter-spacing:-.42px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 220px);text-align:center;z-index:2}
@@ -21,13 +21,15 @@ body{display:flex;justify-content:center}
 
 .band{min-height:40px;padding:0 125px 0 18px;display:flex;align-items:center;position:relative;font-size:17px;font-weight:700;letter-spacing:-.3px}.band .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.band .value{position:absolute;right:var(--value-right);top:50%;transform:translateY(-50%);width:72px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 
-.row{position:relative;min-height:46px;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:4px;align-items:center;}
+.row{position:relative;min-height:46px;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:4px;align-items:center;cursor:pointer;transition:background .15s ease}
 .row.level-1 { padding: 10px 110px 10px 14px; }
 .row.level-2 { padding: 10px 110px 10px 37px; }
 
-.detail{position:relative;padding-top:12px;padding-bottom:12px;padding-right:15px;}
+.detail{position:relative;padding-top:12px;padding-bottom:12px;padding-right:15px;cursor:pointer;transition:background .15s ease}
 .detail.level-1 { padding-left: 14px; }
 .detail.level-2 { padding-left: 37px; }
+
+.row:active,.detail:active{background:#f5f5f7}
 
 .row.level-1:after, .detail.level-1:after { content:""; position:absolute; right:15px; bottom:0; height:1px; background:var(--hair); left:15px; }
 .row.level-2:after, .detail.level-2:after { content:""; position:absolute; right:15px; bottom:0; height:1px; background:var(--hair); left:15px; }
@@ -41,12 +43,48 @@ body{display:flex;justify-content:center}
 .places{padding:8px 0 0 29px;font-size:13px;line-height:1.5;letter-spacing:-.1px;color:#1c1c1e;font-weight:400}
 .places p{margin:0 0 10px;word-spacing:-0.5px}.places p:last-child{margin-bottom:0}.places strong{font-weight:600}
 
-.prototype-mark{position:fixed;z-index:20;right:8px;bottom:8px;border:0;border-radius:999px;background:rgba(20,20,22,.92);color:#fff;padding:7px 10px;font-size:9px;font-weight:700;letter-spacing:.04em;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+/* Sub-page Detail Sheet */
+.sub-view{position:absolute;inset:0;background:#fff;z-index:25;display:none;flex-direction:column;overflow-y:auto;cursor:pointer}
+.sub-view.open{display:flex}
+.sub-header{position:relative;padding:21px 44px 14px;color:#fff;text-align:center;min-height:76px;display:flex;align-items:center;justify-content:center}
+.sub-handle{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:36px;height:3px;border-radius:2px;background:rgba(255,255,255,.5)}
+.sub-back{position:absolute;left:10px;top:50%;transform:translateY(-42%);background:transparent;border:0;padding:8px;cursor:pointer;display:grid;place-items:center}
+.sub-title{font-size:17.5px;font-weight:600;line-height:1.26;letter-spacing:-.25px;max-width:270px}
+.sub-sec-bar{background:#e6e6e8;color:#2c2c2e;font-size:15.5px;font-weight:600;text-align:center;padding:13px 16px;letter-spacing:-.2px;border-top:1px solid #dcdce0;border-bottom:1px solid #dcdce0}
+.sub-list{background:#fff}
+.sub-empty{padding:48px 24px;text-align:center;color:#6e6e73;font-size:15px;line-height:1.45}
+.gg-item{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;min-height:56px}
+.gg-item:after,.cm-wrap:after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:1px;background:#e8e8ea}
+.gg-item:last-child:after,.cm-wrap:last-child:after{display:none}
+.gg-left{flex:0 1 11.1em;max-width:11.1em;min-width:0;font-size:17px}
+.gg-name{display:block;font-size:17px;font-weight:500;line-height:1.22;letter-spacing:-.25px;color:#000}
+.gg-right{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.gg-strength{font-size:15.5px;color:#222224;font-weight:400;letter-spacing:-.15px;white-space:nowrap}
+.down-chev{width:12px;height:7px;transition:transform .2s ease}
+.sub-extra{padding:0 16px 14px;font-size:13.5px;color:#48484a;line-height:1.45;display:none}
+.sub-extra.open{display:block}
+.cm-wrap{position:relative}
+.cm-item{position:relative;padding:14px 40px 14px 16px;cursor:pointer}
+.cm-country{font-size:17px;font-weight:500;line-height:1.22;letter-spacing:-.25px;color:#000;margin-bottom:5px;max-width:13.5em}
+.cm-sub{font-size:14.5px;color:#2c2c2e;line-height:1.35;letter-spacing:-.1px}
+.cm-chev{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:12px;height:7px;transition:transform .2s ease}
+.cm-item.expanded .cm-chev{transform:translateY(-50%) rotate(180deg)}
+
 .panel{position:fixed;z-index:30;inset:8px;max-width:520px;margin:auto;background:#f7f7f9;border:1px solid #d4d4d8;border-radius:18px;box-shadow:0 16px 50px rgba(0,0,0,.28);display:none;overflow:hidden}.panel.open{display:flex;flex-direction:column}.panel-head{padding:14px 16px;background:#fff;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}.panel-head h2{font-size:18px;margin:0}.panel-head button{border:0;background:#ececef;border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer}.panel-body{padding:12px;overflow:auto}.identity{display:grid;grid-template-columns:1fr 100px;gap:8px;margin-bottom:12px}.field{display:grid;gap:4px;font-size:11px;color:#5c5c62}.field input,.field select,.field textarea{width:100%;border:1px solid #cfcfd4;border-radius:9px;background:#fff;padding:9px;font:inherit;color:#111}.field textarea{resize:vertical;min-height:58px}.editor-list{display:grid;gap:10px}.editor-card{background:#fff;border:1px solid #d8d8dc;border-radius:13px;padding:10px}.editor-grid{display:grid;grid-template-columns:1.4fr .7fr;gap:8px}.editor-grid .full{grid-column:1/-1}.card-actions{display:flex;gap:7px;margin-top:8px}.card-actions button,.add-btn,.apply-btn{border:0;border-radius:9px;padding:9px 10px;font-weight:700;cursor:pointer}.remove{background:#f2e7e7;color:#8a2525;flex:1}.icon-btn{background:#e9e9ed;color:#111;width:38px}.icon-btn:disabled{opacity:0.4;cursor:default}.add-btn{width:100%;margin-top:10px;background:#e9e9ed}.apply-btn{width:100%;margin-top:10px;background:#171719;color:#fff}.hint{font-size:10px;line-height:1.35;color:#666;margin:9px 2px 0}
 #results section {cursor: grab; transition: opacity 0.2s ease;}
 #results section:active {cursor: grabbing;}
 #results section.over {border-top: 2px dashed #000; border-bottom: 2px dashed #000; opacity: 0.7;}
 #results {cursor: pointer;} 
+
+/* Sub-page Detail Editor Modal */
+.sub-editor-sec{background:#fff;border:1px solid #d8d8dc;border-radius:13px;padding:12px;margin-bottom:12px;display:grid;gap:8px}
+.sub-editor-sec h3{margin:0 0 2px;font-size:14px;color:#111}
+.gg-edit-row{display:grid;grid-template-columns:1fr 112px 32px;gap:6px;align-items:center}
+.gg-edit-row input,.gg-edit-row select,.cm-edit-card input{border:1px solid #cfcfd4;border-radius:8px;background:#fff;padding:8px;font:inherit;font-size:13px;color:#111;width:100%}
+.cm-edit-card{background:#f8f8fa;border:1px solid #e2e2e6;border-radius:10px;padding:8px;display:grid;gap:6px}
+.cm-edit-top{display:grid;grid-template-columns:1fr 32px;gap:6px;align-items:center}
+.mini-del{border:0;background:#f2e7e7;color:#8a2525;border-radius:8px;height:33px;font-weight:700;cursor:pointer;padding:0}
+.mini-add{border:0;background:#e9e9ed;color:#111;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;cursor:pointer;width:100%}
 
 /* DB Editor Custom Styles */
 .db-region { background: #fff; border: 1px solid #d8d8dc; border-radius: 11px; margin-bottom: 10px; overflow: hidden; }
@@ -57,10 +95,17 @@ body{display:flex;justify-content:center}
 .hex-input { border: 1px solid #cfcfd4; border-radius: 6px; padding: 6px; width: 100%; font-family: monospace; font-size: 13px; text-transform: uppercase; }
 .swatch { width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0,0,0,0.1); display: inline-block; vertical-align: middle; }
 
-@media(max-width:380px){:root{--value-right:34px;--chevron-right:10px}.page-title{font-size:18px}.band{font-size:17px}.band .value{font-size:17px}.label,.pct{font-size:17px}.total{font-size:17px}}
+@media(max-width:380px){
+  :root{--value-right:34px;--chevron-right:10px}
+  .page-title{font-size:18px}
+  .band{font-size:17px}
+  .band .value{font-size:17px}
+  .label,.pct{font-size:17px}
+  .total{font-size:17px}
+}
 </style></head><body>
-<main class="app" id="captureTarget"><header class="topbar"><div class="nav"><button class="circle" aria-label="Back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" width="100%" height="100%"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></button><div class="page-title">Ancestry Composition</div><div class="capsule"><button id="downloadBtn" aria-label="Export Image"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.25" stroke-linecap="round" width="100%" height="100%"><path d="M12 15.8V3.2m-4.4 4.2L12 3l4.4 4.4M6.1 11.2H4.5v8.2h15v-8.2h-1.6"/></svg></button><button><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div></div></header>
-<section class="profile" id="profileArea">
+<main class="app" id="captureTarget"><header class="topbar"><div class="nav"><button class="circle" aria-label="Back"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" width="100%" height="100%"><path d="M15.5 4.5 8 12l7.5 7.5"/></svg></button><div class="page-title">Ancestry Composition</div><div class="capsule"><button id="downloadBtn" aria-label="Export Image"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.25" stroke-linecap="round" width="100%" height="100%"><path d="M12 15.8V3.2m-4.4 4.2L12 3l4.4 4.4M6.1 11.2H4.5v8.2h15v-8.2h-1.6"/></svg></button><button id="moreBtn" aria-label="Customize"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="100%" height="100%"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></button></div></div></header>
+<section class="profile" id="profileArea" title="Click to customize results">
   <div class="handle"></div>
   <div class="pie">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" shape-rendering="geometricPrecision" id="pieSegments"></svg>
@@ -68,13 +113,27 @@ body{display:flex;justify-content:center}
   <span class="name" id="nameOut"></span>
   <span class="total">100%</span>
 </section>
-<div id="results" title="Click anywhere to edit results"></div></main>
+<div id="results"></div>
 
+<!-- POPULATION DETAIL BREAKDOWN VIEW -->
+<div class="sub-view" id="subView" title="Tap to edit Genetic Groups & Country Matches">
+  <div class="sub-header" id="subHeader">
+    <div class="sub-handle" id="subHandle"></div>
+    <button class="sub-back" id="subBack" aria-label="Back">
+      <svg id="subBackIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="sub-title" id="subTitle"></div>
+  </div>
+  <div id="subBody"></div>
+</div>
+</main>
+
+<!-- MAIN PAGE EDITOR MODAL -->
 <aside class="panel" id="panel">
   <div class="panel-head"><h2 id="panelTitle">Customize ancestry results</h2><button id="close">Close</button></div>
   <div class="panel-body">
 
-    <!-- STANDARD PROFILE EDITOR VIEW -->
+    <!-- STANDARD PROFILE EDITOR VIEW (MAIN PAGE ONLY) -->
     <div id="profileEditorView">
       <label class="field" style="margin-bottom:6px">Saved Profile
         <select id="profileSelect"></select>
@@ -100,10 +159,10 @@ body{display:flex;justify-content:center}
       <div id="editorList" class="editor-list"></div>
       <button class="add-btn" id="addGroup">+ Add ancestry group</button>
       <button class="apply-btn" id="apply">Apply changes</button>
-      <p class="hint">Choose from the current 23andMe ancestry hierarchy. Percentages may use decimals. Add optional recent regions as one entry per line.</p>
+      <p class="hint">Tap any population row on the main screen to view its Genetic Groups & Country Matches page, then tap anywhere on that page to customize it. Tap the top-right ⋮ menu or profile bar anytime to edit main-page results.</p>
     </div>
 
-    <!-- NEW DATABASE EDITOR VIEW -->
+    <!-- DATABASE EDITOR VIEW -->
     <div id="dbEditorView" style="display:none;">
       <p class="hint" style="margin-top:0; margin-bottom:12px; font-size:12px;">Edit groups, names, and HEX colors here. Changes apply live to your results immediately!</p>
       <div id="dbList" class="editor-list"></div>
@@ -115,8 +174,27 @@ body{display:flex;justify-content:center}
   </div>
 </aside>
 
+<!-- DETAIL PAGE EDITOR MODAL (GENETIC GROUPS & COUNTRY MATCHES ONLY) -->
+<aside class="panel" id="subPanel">
+  <div class="panel-head"><h2 id="subPanelTitle">Edit Genetic Groups & Matches</h2><button id="subPanelClose">Close</button></div>
+  <div class="panel-body">
+    <div class="sub-editor-sec">
+      <h3>Genetic Groups</h3>
+      <div id="subGgList" style="display:grid;gap:8px"></div>
+      <button type="button" class="mini-add" id="subAddGg">+ Add genetic group</button>
+    </div>
+
+    <div class="sub-editor-sec">
+      <h3>Country Matches</h3>
+      <div id="subCmList" style="display:grid;gap:8px"></div>
+      <button type="button" class="mini-add" id="subAddCm">+ Add country match</button>
+    </div>
+
+    <button class="apply-btn" id="subPanelApply">Done</button>
+  </div>
+</aside>
+
 <script>
-// Master default catalog
 const DEFAULT_CATALOG={
 "European":{band:"#81c1fb",text:"#000000",groups:{
 "Western European":"#3d609f",
@@ -168,19 +246,57 @@ const DEFAULT_CATALOG={
 };
 
 const DEFAULT_PROFILE=[
-{top:"Western Asian & North African",group:"Iranian, Caucasian & Mesopotamian",pct:49.3,level:1,regions:[]},
-{top:"East Asian",group:"Manchurian & Mongolian",pct:34.5,level:1,regions:[]},
-{top:"East Asian",group:"Southern Chinese & Taiwanese",pct:7.2,level:1,regions:[]},
-{top:"Central & South Asian",group:"Northern Indian & Pakistani",pct:5.0,level:1,regions:[]},
-{top:"Central & South Asian",group:"Bengali & Northeast Indian",pct:2.0,level:1,regions:[]},
-{top:"European",group:"Finnish",pct:1.5,level:1,regions:[]},
-{top:"Melanesian",group:"Melanesian",pct:0.5,level:1,regions:[]}
+{
+  top:"Western Asian & North African",
+  group:"Northern West Asian",
+  pct:99.3,
+  level:1,
+  regions:[],
+  geneticGroups:[],
+  countryMatches:[]
+},
+{
+  top:"Western Asian & North African",
+  group:"Iranian, Caucasian & Mesopotamian",
+  pct:99.3,
+  level:2,
+  regions:["Assyrian and Chaldean peoples", "Assyrian people", "+ 5 regions"],
+  geneticGroups:[
+    {name:"Assyrian and Chaldean peoples", strength:"Very Close"},
+    {name:"Assyrian people", strength:"Very Close"},
+    {name:"Assyrians from the Great Zab Basin", strength:"Very Close"},
+    {name:"Assyrians from the Zakho Plain", strength:"Close"}
+  ],
+  countryMatches:[
+    {country:"Iraq", subtitle:"Nineveh Governorate, + 3 regions", details:"Nineveh Governorate, Dohuk Governorate, Erbil Governorate, Kirkuk Governorate"},
+    {country:"Iran", subtitle:"West Azerbaijan Province, + 2 regions", details:"West Azerbaijan Province, Tehran Province, Kermanshah Province"},
+    {country:"Turkey (eastern provinces)", subtitle:"Hakkâri", details:"Hakkâri Province"}
+  ]
+},
+{
+  top:"Western Asian & North African",
+  group:"Arab, Egyptian & Levantine",
+  pct:0.7,
+  level:1,
+  regions:[],
+  geneticGroups:[],
+  countryMatches:[]
+},
+{
+  top:"Western Asian & North African",
+  group:"Levantine",
+  pct:0.7,
+  level:2,
+  regions:[],
+  geneticGroups:[],
+  countryMatches:[]
+}
 ];
 
-// STATE MANAGEMENT
 let currentCatalog = JSON.parse(localStorage.getItem('ancestryCatalog')) || structuredClone(DEFAULT_CATALOG);
 let profiles = [];
 let currentProfileIndex = 0;
+let activeSubItemIdx = null;
 let editCat = []; 
 
 try {
@@ -200,6 +316,14 @@ try {
 } catch(e) {
   profiles = [{name:"Alex Miller", initials:"AM", avatar: null, items:structuredClone(DEFAULT_PROFILE)}];
 }
+
+profiles.forEach(p => {
+  (p.items || []).forEach(it => {
+    if (!Array.isArray(it.regions)) it.regions = [];
+    if (!Array.isArray(it.geneticGroups)) it.geneticGroups = [];
+    if (!Array.isArray(it.countryMatches)) it.countryMatches = [];
+  });
+});
 
 let state = profiles[currentProfileIndex];
 
@@ -246,14 +370,16 @@ function render(){
 
    html+=`<section draggable="true" data-top="${esc(top)}"><div class="band" style="background:${meta.band};color:${meta.text}"><span class="title">${esc(top)}</span><span class="value">${fmt(bandTotal)}</span></div>`;
    for(const r of rows){
+       const itemIdx = state.items.indexOf(r);
        const color = meta.groups[r.group] || meta.band || "#888888";
        const chev='<img class="chev" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4IDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjN2M3Y2MiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0xIDFsNiA2LTYgNiIvPjwvc3ZnPg==" alt="">';
        const lvl = parseInt(r.level, 10) || 1;
+       const regionLines = r.regions || [];
        
-       if(!r.regions.length){
-           html+=`<div class="row level-${lvl}"><span class="dot" style="background:${color}"></span><span class="label">${esc(r.group)}</span><span class="pct">${fmt(r.pct)}</span>${chev}</div>`
+       if(!regionLines.length){
+           html+=`<div class="row level-${lvl}" data-idx="${itemIdx}"><span class="dot" style="background:${color}"></span><span class="label">${esc(r.group)}</span><span class="pct">${fmt(r.pct)}</span>${chev}</div>`
        } else {
-           html+=`<div class="detail level-${lvl}"><div class="detail-head"><span class="dot" style="background:${color}"></span><span class="label">${esc(r.group)}</span><span class="pct">${fmt(r.pct)}</span>${chev}</div><div class="places">${r.regions.map((v,idx)=>{
+           html+=`<div class="detail level-${lvl}" data-idx="${itemIdx}"><div class="detail-head"><span class="dot" style="background:${color}"></span><span class="label">${esc(r.group)}</span><span class="pct">${fmt(r.pct)}</span>${chev}</div><div class="places">${regionLines.map((v,idx)=>{
              const cleanV = v.trim().replace(/\s+/g, ' ');
              const p = cleanV.split(',');
              return `<p>${idx<2&&p.length>1?`<strong>${esc(p[0].trim())}</strong>, ${esc(p.slice(1).join(',').trim())}`:esc(cleanV)}</p>`
@@ -264,6 +390,16 @@ function render(){
  }
  document.querySelector('#results').innerHTML=html;
  renderPie();
+
+ document.querySelectorAll('#results .row, #results .detail').forEach(el => {
+   el.onclick = (e) => {
+     e.stopPropagation();
+     const idx = Number(el.dataset.idx);
+     if (state.items[idx]) {
+       openSubView(idx);
+     }
+   };
+ });
 
  document.querySelectorAll('#results section').forEach(sec => {
    const top = sec.dataset.top;
@@ -287,6 +423,190 @@ function render(){
    sec.ondragend = () => { sec.style.opacity = '1'; document.querySelectorAll('#results section').forEach(s => s.classList.remove('over')); };
  });
 }
+
+// SUB-VIEW BREAKDOWN SHEET
+function isLightColor(hex) {
+  const c = hex.replace('#', '');
+  if (c.length !== 6) return false;
+  const r = parseInt(c.substr(0, 2), 16);
+  const g = parseInt(c.substr(2, 2), 16);
+  const b = parseInt(c.substr(4, 2), 16);
+  return ((r * 299) + (g * 587) + (b * 114)) / 1000 > 165;
+}
+
+function openSubView(itemIdx) {
+  activeSubItemIdx = itemIdx;
+  const item = state.items[itemIdx];
+  if (!item) return;
+
+  const meta = currentCatalog[item.top] || {band:"#6c59e6", text:"#ffffff", groups:{}};
+  const headerBg = meta.groups[item.group] || meta.band || "#6c59e6";
+  const light = isLightColor(headerBg);
+  const fgColor = light ? "#111111" : "#ffffff";
+
+  const subHeader = document.querySelector('#subHeader');
+  subHeader.style.background = headerBg;
+  subHeader.style.color = fgColor;
+  document.querySelector('#subHandle').style.background = light ? "rgba(0,0,0,.25)" : "rgba(255,255,255,.5)";
+  document.querySelector('#subBackIcon').setAttribute('stroke', fgColor);
+  document.querySelector('#subTitle').textContent = `${fmt(item.pct)} ${item.group}`;
+
+  const downChev = `<svg class="down-chev" viewBox="0 0 14 8" fill="none" stroke="#3a3a3c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6 6-6"/></svg>`;
+  const cmDownChev = `<svg class="cm-chev" viewBox="0 0 14 8" fill="none" stroke="#3a3a3c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6 6-6"/></svg>`;
+
+  let bodyHtml = '';
+  const validGG = (item.geneticGroups || []).filter(g => g.name && g.name.trim());
+  const validCM = (item.countryMatches || []).filter(c => c.country && c.country.trim());
+
+  if (validGG.length > 0) {
+    bodyHtml += `<div class="sub-sec-bar">Genetic Groups</div><div class="sub-list">`;
+    validGG.forEach(gg => {
+      bodyHtml += `
+        <div class="gg-item">
+          <div class="gg-left">
+            <span class="gg-name">${esc(gg.name.trim())}</span>
+          </div>
+          <div class="gg-right">
+            <span class="gg-strength">${esc(gg.strength || 'Very Close')}</span>
+            ${downChev}
+          </div>
+        </div>`;
+    });
+    bodyHtml += `</div>`;
+  }
+
+  if (validCM.length > 0) {
+    bodyHtml += `<div class="sub-sec-bar">Country Matches</div><div class="sub-list">`;
+    validCM.forEach((cm, idx) => {
+      const extraText = cm.details && cm.details.trim() ? `<div class="sub-extra" id="cm-extra-${idx}">${esc(cm.details.trim())}</div>` : '';
+      bodyHtml += `
+        <div class="cm-wrap" data-target="cm-extra-${idx}">
+          <div class="cm-item">
+            <div class="cm-country">${esc(cm.country.trim())}</div>
+            ${cm.subtitle && cm.subtitle.trim() ? `<div class="cm-sub">${esc(cm.subtitle.trim())}</div>` : ''}
+            ${cmDownChev}
+          </div>
+          ${extraText}
+        </div>`;
+    });
+    bodyHtml += `</div>`;
+  }
+
+  if (validGG.length === 0 && validCM.length === 0) {
+    bodyHtml = `
+      <div class="sub-empty">
+        No Genetic Groups or Country Matches added for ${esc(item.group)} yet. Tap anywhere on this page to add them.
+      </div>`;
+  }
+
+  document.querySelector('#subBody').innerHTML = bodyHtml;
+  document.querySelector('#subView').classList.add('open');
+
+  document.querySelectorAll('#subBody .cm-wrap').forEach(wrap => {
+    wrap.onclick = (e) => {
+      e.stopPropagation();
+      const row = wrap.firstElementChild;
+      const extra = document.getElementById(wrap.dataset.target);
+      row.classList.toggle('expanded');
+      if (extra) extra.classList.toggle('open');
+    };
+  });
+}
+
+document.querySelector('#subBack').onclick = (e) => {
+  e.stopPropagation();
+  activeSubItemIdx = null;
+  document.querySelector('#subView').classList.remove('open');
+};
+
+document.querySelector('#subView').onclick = (e) => {
+  if (e.target.closest('#subBack') || e.target.closest('.cm-wrap')) return;
+  openSubEditor();
+};
+
+// DETAIL PAGE EDITOR (ONLY ACCESSIBLE BY TAPPING THE DETAIL PAGE)
+function renderSubEditor() {
+  const item = state.items[activeSubItemIdx];
+  if (!item) return;
+
+  document.querySelector('#subPanelTitle').textContent = item.group;
+
+  const ggList = item.geneticGroups || [];
+  document.querySelector('#subGgList').innerHTML = ggList.map((g, gi) => `
+    <div class="gg-edit-row" data-gi="${gi}">
+      <input type="text" class="gg-name-in" placeholder="Genetic group name" value="${esc(g.name || '')}">
+      <select class="gg-str-in">
+        <option value="Very Close"${(g.strength||'Very Close')==='Very Close'?' selected':''}>Very Close</option>
+        <option value="Close"${g.strength==='Close'?' selected':''}>Close</option>
+        <option value="Distant"${g.strength==='Distant'?' selected':''}>Distant</option>
+      </select>
+      <button type="button" class="mini-del del-gg-btn" title="Remove">×</button>
+    </div>
+  `).join('');
+
+  const cmList = item.countryMatches || [];
+  document.querySelector('#subCmList').innerHTML = cmList.map((c, ci) => `
+    <div class="cm-edit-card" data-ci="${ci}">
+      <div class="cm-edit-top">
+        <input type="text" class="cm-country-in" placeholder="Country (e.g. Iraq)" value="${esc(c.country || '')}">
+        <button type="button" class="mini-del del-cm-btn" title="Remove">×</button>
+      </div>
+      <input type="text" class="cm-sub-in" placeholder="Regions summary (e.g. Nineveh Governorate, + 3 regions)" value="${esc(c.subtitle || '')}">
+      <input type="text" class="cm-det-in" placeholder="Expanded details on tap (optional)" value="${esc(c.details || '')}">
+    </div>
+  `).join('');
+
+  document.querySelectorAll('#subGgList .gg-edit-row').forEach(row => {
+    const gi = +row.dataset.gi;
+    row.querySelector('.gg-name-in').oninput = e => { item.geneticGroups[gi].name = e.target.value; };
+    row.querySelector('.gg-str-in').onchange = e => { item.geneticGroups[gi].strength = e.target.value; };
+    row.querySelector('.del-gg-btn').onclick = () => { item.geneticGroups.splice(gi, 1); renderSubEditor(); };
+  });
+
+  document.querySelectorAll('#subCmList .cm-edit-card').forEach(box => {
+    const ci = +box.dataset.ci;
+    box.querySelector('.cm-country-in').oninput = e => { item.countryMatches[ci].country = e.target.value; };
+    box.querySelector('.cm-sub-in').oninput = e => { item.countryMatches[ci].subtitle = e.target.value; };
+    box.querySelector('.cm-det-in').oninput = e => { item.countryMatches[ci].details = e.target.value; };
+    box.querySelector('.del-cm-btn').onclick = () => { item.countryMatches.splice(ci, 1); renderSubEditor(); };
+  });
+}
+
+function openSubEditor() {
+  if (activeSubItemIdx === null) return;
+  renderSubEditor();
+  document.querySelector('#subPanel').classList.add('open');
+}
+
+document.querySelector('#subAddGg').onclick = () => {
+  const item = state.items[activeSubItemIdx];
+  if (!item) return;
+  if (!Array.isArray(item.geneticGroups)) item.geneticGroups = [];
+  item.geneticGroups.push({name: '', strength: 'Very Close'});
+  renderSubEditor();
+};
+
+document.querySelector('#subAddCm').onclick = () => {
+  const item = state.items[activeSubItemIdx];
+  if (!item) return;
+  if (!Array.isArray(item.countryMatches)) item.countryMatches = [];
+  item.countryMatches.push({country: '', subtitle: '', details: ''});
+  renderSubEditor();
+};
+
+function closeAndSaveSubEditor() {
+  const item = state.items[activeSubItemIdx];
+  if (item) {
+    item.geneticGroups = (item.geneticGroups || []).filter(g => g.name && g.name.trim());
+    item.countryMatches = (item.countryMatches || []).filter(c => c.country && c.country.trim());
+    saveState();
+    openSubView(activeSubItemIdx);
+  }
+  document.querySelector('#subPanel').classList.remove('open');
+}
+
+document.querySelector('#subPanelClose').onclick = closeAndSaveSubEditor;
+document.querySelector('#subPanelApply').onclick = closeAndSaveSubEditor;
 
 function renderPie(){
   const rIn = 32.5, cIn = 2 * Math.PI * rIn; 
@@ -369,7 +689,7 @@ function renderPie(){
   document.querySelector('#pieSegments').innerHTML = svg;
 }
 
-// PROFILE EDITOR LOGIC
+// MAIN-PAGE PROFILE EDITOR LOGIC (MAIN PAGE ONLY)
 function optionList(obj,selected){return Object.keys(obj).map(v=>`<option${v===selected?' selected':''}>${esc(v)}</option>`).join('')}
 function renderEditor(){
  updateProfileUI();
@@ -379,13 +699,29 @@ function renderEditor(){
    const topOptions = optionList(currentCatalog, it.top);
    const gObj = currentCatalog[it.top] ? currentCatalog[it.top].groups : {};
    const groupOptions = optionList(gObj, it.group);
-   
-   return `<div class="editor-card" data-i="${i}" draggable="true"><div class="editor-grid"><label class="field full">Global population<select class="topSel">${topOptions}</select></label><label class="field full">Population group<select class="groupSel">${groupOptions}</select></label><label class="field">Percentage<input class="pctInput" type="number" min="0" max="100" step="0.1" value="${it.pct}"></label><label class="field">Hierarchy<select class="levelSel"><option value="1"${parseInt(it.level,10)===1?' selected':''}>Parent row</option><option value="2"${parseInt(it.level,10)===2?' selected':''}>Nested row</option></select></label><label class="field full">Recent regions (optional, one per line)<textarea class="regionsInput">${esc(it.regions.join('\n'))}</textarea></label></div><div class="card-actions"><button class="icon-btn move-up" type="button" ${i===0?'disabled':''}>↑</button><button class="icon-btn move-down" type="button" ${i===state.items.length-1?'disabled':''}>↓</button><button class="remove" type="button">Remove</button></div></div>`
+
+   return `<div class="editor-card" data-i="${i}" draggable="true">
+     <div class="editor-grid">
+       <label class="field full">Global population<select class="topSel">${topOptions}</select></label>
+       <label class="field full">Population group<select class="groupSel">${groupOptions}</select></label>
+       <label class="field">Percentage<input class="pctInput" type="number" min="0" max="100" step="0.1" value="${it.pct}"></label>
+       <label class="field">Hierarchy<select class="levelSel"><option value="1"${parseInt(it.level,10)===1?' selected':''}>Parent row</option><option value="2"${parseInt(it.level,10)===2?' selected':''}>Nested row</option></select></label>
+       <label class="field full">Main-page regions (one per line)<textarea class="regionsInput" placeholder="Whatever you write here appears directly on the main page">${esc((it.regions || []).join('\n'))}</textarea></label>
+     </div>
+     <div class="card-actions">
+       <button class="icon-btn move-up" type="button" ${i===0?'disabled':''}>↑</button>
+       <button class="icon-btn move-down" type="button" ${i===state.items.length-1?'disabled':''}>↓</button>
+       <button class="remove" type="button">Remove</button>
+     </div>
+   </div>`
  }).join('');
  
  let dragSrc = null;
  document.querySelectorAll('.editor-card').forEach(card=>{const i=+card.dataset.i;
-   card.ondragstart=e=>{dragSrc=i;e.dataTransfer.effectAllowed='move';card.style.opacity='0.4'};
+   card.ondragstart=e=>{
+     if (e.target && ['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) { e.preventDefault(); return; }
+     dragSrc=i;e.dataTransfer.effectAllowed='move';card.style.opacity='0.4'
+   };
    card.ondragover=e=>{e.preventDefault();return false};
    card.ondragenter=e=>{card.classList.add('over')};
    card.ondragleave=e=>{card.classList.remove('over')};
@@ -396,6 +732,7 @@ function renderEditor(){
    card.querySelector('.pctInput').oninput=e=>state.items[i].pct=Number(e.target.value);
    card.querySelector('.levelSel').onchange=e=>state.items[i].level=Number(e.target.value);
    card.querySelector('.regionsInput').oninput=e=>state.items[i].regions=e.target.value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+
    if(card.querySelector('.move-up')) card.querySelector('.move-up').onclick=()=>{ [state.items[i-1], state.items[i]] = [state.items[i], state.items[i-1]]; renderEditor(); };
    if(card.querySelector('.move-down')) card.querySelector('.move-down').onclick=()=>{ [state.items[i], state.items[i+1]] = [state.items[i+1], state.items[i]]; renderEditor(); };
    card.querySelector('.remove').onclick=()=>{state.items.splice(i,1);renderEditor()}
@@ -487,15 +824,15 @@ const openPanelHandler = (e) => {
   document.querySelector('#panel').classList.add('open'); 
 };
 
-document.querySelector('#results').onclick = openPanelHandler;
 document.querySelector('#profileArea').onclick = openPanelHandler;
+document.querySelector('#moreBtn').onclick = openPanelHandler;
 
 document.querySelector('#addGroup').onclick=()=>{
   let top = Object.keys(currentCatalog)[0];
   if (state.items.length > 0) {
       top = state.items[state.items.length - 1].top;
   }
-  state.items.push({top, group:Object.keys(currentCatalog[top].groups)[0]||'', pct:0, level:1, regions:[]});
+  state.items.push({top, group:Object.keys(currentCatalog[top].groups)[0]||'', pct:0, level:1, regions:[], geneticGroups:[], countryMatches:[]});
   renderEditor();
 };
 
@@ -514,7 +851,6 @@ document.querySelector('#downloadBtn').onclick = async () => {
     useCORS: true, 
     backgroundColor: '#fff',
     onclone: (clonedDoc) => {
-      // OVERRIDE: Swaps out Apple System fonts strictly during the image clone to prevent html2canvas kerning/overlapping bugs.
       const style = clonedDoc.createElement('style');
       style.innerHTML = '* { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important; }';
       clonedDoc.head.appendChild(style);
