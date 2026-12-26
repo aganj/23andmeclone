@@ -17,7 +17,10 @@ body{display:flex;justify-content:center}
 .handle{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:32px;height:2px;border-radius:2px;background:#3a3a3c}
 .pie{position:absolute;left:16px;top:-12px;width:81px;height:81px;border-radius:50%;filter:drop-shadow(0 2px 5px rgba(0,0,0,.15))}.pie svg{width:100%;height:100%;display:block}
 .name{font-size:17px;font-weight:700;letter-spacing:-.42px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 220px);text-align:center;z-index:2}
-.total{position:absolute;right:var(--value-right);font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:6px;white-space:nowrap;z-index:2}
+.total-wrap{position:absolute;right:var(--value-right);top:50%;transform:translateY(-50%);margin-top:3px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
+.beta-badge{display:none;background:#0d7a6d;color:#fff;font-size:10px;font-weight:700;letter-spacing:0.6px;line-height:1;padding:3px 6px;border-radius:3px;text-transform:uppercase}
+.beta-badge.show{display:inline-block}
+.total{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
 
 .band{min-height:40px;padding:0 125px 0 18px;display:flex;align-items:center;position:relative;font-size:17px;font-weight:700;letter-spacing:-.3px}.band .title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.band .value{position:absolute;right:var(--value-right);top:50%;transform:translateY(-50%);width:72px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 
@@ -70,7 +73,7 @@ body{display:flex;justify-content:center}
 .cm-chev{position:absolute;right:18px;top:30px;width:13px;height:8px;transition:transform .2s ease}
 .cm-item.expanded .cm-chev{transform:rotate(180deg)}
 
-.panel{position:fixed;z-index:30;inset:8px;max-width:520px;margin:auto;background:#f7f7f9;border:1px solid #d4d4d8;border-radius:18px;box-shadow:0 16px 50px rgba(0,0,0,.28);display:none;overflow:hidden}.panel.open{display:flex;flex-direction:column}.panel-head{padding:14px 16px;background:#fff;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}.panel-head h2{font-size:18px;margin:0}.panel-head button{border:0;background:#ececef;border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer}.panel-body{padding:12px;overflow:auto}.identity{display:grid;grid-template-columns:1fr 100px;gap:8px;margin-bottom:12px}.field{display:grid;gap:4px;font-size:11px;color:#5c5c62}.field input,.field select,.field textarea{width:100%;border:1px solid #cfcfd4;border-radius:9px;background:#fff;padding:9px;font:inherit;color:#111}.field textarea{resize:vertical;min-height:58px}.editor-list{display:grid;gap:10px}.editor-card{background:#fff;border:1px solid #d8d8dc;border-radius:13px;padding:10px}.editor-grid{display:grid;grid-template-columns:1.4fr .7fr;gap:8px}.editor-grid .full{grid-column:1/-1}.card-actions{display:flex;gap:7px;margin-top:8px}.card-actions button,.add-btn,.apply-btn{border:0;border-radius:9px;padding:9px 10px;font-weight:700;cursor:pointer}.remove{background:#f2e7e7;color:#8a2525;flex:1}.icon-btn{background:#e9e9ed;color:#111;width:38px}.icon-btn:disabled{opacity:0.4;cursor:default}.add-btn{width:100%;margin-top:10px;background:#e9e9ed}.apply-btn{width:100%;margin-top:10px;background:#171719;color:#fff}.hint{font-size:10px;line-height:1.35;color:#666;margin:9px 2px 0}
+.panel{position:fixed;z-index:30;inset:8px;max-width:520px;margin:auto;background:#f7f7f9;border:1px solid #d4d4d8;border-radius:18px;box-shadow:0 16px 50px rgba(0,0,0,.28);display:none;overflow:hidden}.panel.open{display:flex;flex-direction:column}.panel-head{padding:14px 16px;background:#fff;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}.panel-head h2{font-size:18px;margin:0}.panel-head button{border:0;background:#ececef;border-radius:9px;padding:7px 11px;font-weight:700;cursor:pointer}.panel-body{padding:12px;overflow:auto}.identity{display:grid;grid-template-columns:1fr 100px;gap:8px;margin-bottom:12px}.field{display:grid;gap:4px;font-size:11px;color:#5c5c62}.field input,.field select,.field textarea{width:100%;border:1px solid #cfcfd4;border-radius:9px;background:#fff;padding:9px;font:inherit;color:#111}.field textarea{resize:vertical;min-height:58px}.toggle-row{grid-column:1/-1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #cfcfd4;border-radius:9px;padding:9px 10px;font-size:13px;font-weight:500;color:#111;cursor:pointer;margin-top:2px}.toggle-row input{width:16px;height:16px;margin:0;cursor:pointer}.editor-list{display:grid;gap:10px}.editor-card{background:#fff;border:1px solid #d8d8dc;border-radius:13px;padding:10px}.editor-grid{display:grid;grid-template-columns:1.4fr .7fr;gap:8px}.editor-grid .full{grid-column:1/-1}.card-actions{display:flex;gap:7px;margin-top:8px}.card-actions button,.add-btn,.apply-btn{border:0;border-radius:9px;padding:9px 10px;font-weight:700;cursor:pointer}.remove{background:#f2e7e7;color:#8a2525;flex:1}.icon-btn{background:#e9e9ed;color:#111;width:38px}.icon-btn:disabled{opacity:0.4;cursor:default}.add-btn{width:100%;margin-top:10px;background:#e9e9ed}.apply-btn{width:100%;margin-top:10px;background:#171719;color:#fff}.hint{font-size:10px;line-height:1.35;color:#666;margin:9px 2px 0}
 #results section {cursor: grab; transition: opacity 0.2s ease;}
 #results section:active {cursor: grabbing;}
 #results section.over {border-top: 2px dashed #000; border-bottom: 2px dashed #000; opacity: 0.7;}
@@ -111,7 +114,10 @@ body{display:flex;justify-content:center}
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" shape-rendering="geometricPrecision" id="pieSegments"></svg>
   </div>
   <span class="name" id="nameOut"></span>
-  <span class="total">100%</span>
+  <div class="total-wrap">
+    <span class="beta-badge" id="betaBadge">BETA</span>
+    <span class="total">100%</span>
+  </div>
 </section>
 <div id="results"></div>
 
@@ -149,6 +155,10 @@ body{display:flex;justify-content:center}
       <div class="identity">
         <label class="field">Display name<input id="nameInput"></label>
         <label class="field">Initials<input id="initialsInput" maxlength="3"></label>
+        <label class="toggle-row">
+          <input type="checkbox" id="betaToggle">
+          <span>Show BETA badge above 100%</span>
+        </label>
         <div class="field full" style="grid-column: 1 / -1; display: flex; gap: 8px; align-items: flex-end; margin-top: 4px;">
             <label class="field" style="flex:1;">Profile Photo (Optional)
               <input type="file" id="avatarInput" accept="image/jpeg, image/png, image/webp" style="padding:6px; cursor:pointer;">
@@ -316,13 +326,14 @@ try {
     profiles = [JSON.parse(oldState)];
     localStorage.removeItem('ancestryState');
   } else {
-    profiles = [{name:"Alex Miller", initials:"AM", avatar: null, items:structuredClone(DEFAULT_PROFILE)}];
+    profiles = [{name:"Alex Miller", initials:"AM", avatar: null, showBeta: true, items:structuredClone(DEFAULT_PROFILE)}];
   }
 } catch(e) {
-  profiles = [{name:"Alex Miller", initials:"AM", avatar: null, items:structuredClone(DEFAULT_PROFILE)}];
+  profiles = [{name:"Alex Miller", initials:"AM", avatar: null, showBeta: true, items:structuredClone(DEFAULT_PROFILE)}];
 }
 
 profiles.forEach(p => {
+  if (typeof p.showBeta !== 'boolean') p.showBeta = false;
   (p.items || []).forEach(it => {
     if (!Array.isArray(it.regions)) it.regions = [];
     if (!Array.isArray(it.geneticGroups)) it.geneticGroups = [];
@@ -340,6 +351,7 @@ function saveState() {
 function syncInputsToState() {
   state.name = document.querySelector('#nameInput').value.trim() || 'Sample User';
   state.initials = document.querySelector('#initialsInput').value.trim() || state.name.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+  state.showBeta = document.querySelector('#betaToggle').checked;
 }
 
 function updateProfileUI() {
@@ -355,6 +367,7 @@ const fmt=n=>`${Number(n||0).toFixed(1)}%`;
 // MAIN RENDER ENGINE
 function render(){
  document.querySelector('#nameOut').textContent=state.name;
+ document.querySelector('#betaBadge').classList.toggle('show', Boolean(state.showBeta));
  let html='';
  const orderedTops = [...new Set(state.items.map(x=>x.top))];
  
@@ -700,6 +713,7 @@ function renderEditor(){
  updateProfileUI();
  document.querySelector('#nameInput').value=state.name;
  document.querySelector('#initialsInput').value=state.initials;
+ document.querySelector('#betaToggle').checked=Boolean(state.showBeta);
  document.querySelector('#editorList').innerHTML=state.items.map((it,i)=> {
    const topOptions = optionList(currentCatalog, it.top);
    const gObj = currentCatalog[it.top] ? currentCatalog[it.top].groups : {};
@@ -743,6 +757,12 @@ function renderEditor(){
    card.querySelector('.remove').onclick=()=>{state.items.splice(i,1);renderEditor()}
  })
 }
+
+document.querySelector('#betaToggle').onchange = (e) => {
+  state.showBeta = e.target.checked;
+  saveState();
+  render();
+};
 
 // PROFILE AVATAR LOGIC
 document.querySelector('#avatarInput').addEventListener('change', function(e) {
@@ -790,7 +810,7 @@ document.querySelector('#profileSelect').onchange = (e) => {
 
 document.querySelector('#newProfile').onclick = () => {
   syncInputsToState();
-  profiles.push({name: "New Profile", initials: "NP", avatar: null, items: []});
+  profiles.push({name: "New Profile", initials: "NP", avatar: null, showBeta: false, items: []});
   currentProfileIndex = profiles.length - 1;
   state = profiles[currentProfileIndex];
   saveState();
